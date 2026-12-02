@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Latihan Asesmen Matematika Kelas VIII - SMP Negeri 14 Baubau</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- KaTeX untuk rendering matematika presisi -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      --bg-outer: #0f172a;
+      --frame-bg: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top left, #1e293b 0%, #090d16 100%);
+      color: #0f172a;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Bingkai Utama 9:16 Portrait */
+    .phone-frame {
+      width: 100vw;
+      height: 100dvh;
+      background-color: var(--frame-bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Pada layar desktop/tablet, pertahankan rasio 9:16 di tengah layar */
+    @media (min-width: 540px) {
+      body {
+        padding: 16px;
+      }
+      .phone-frame {
+        height: min(94dvh, 880px);
+        width: auto;
+        aspect-ratio: 9 / 16;
+        max-width: 95vw;
+        border-radius: 32px;
+        box-shadow:
+          0 25px 60px -12px rgba(0, 0, 0, 0.65),
+          0 0 0 8px rgba(30, 41, 59, 0.95),
+          0 0 0 10px rgba(148, 163, 184, 0.25);
+      }
+    }
+
+    /* Custom Scrollbar halus di dalam area soal */
+    .scroll-area {
+      scrollbar-width: thin;
+      scrollbar-color: #cbd5e1 transparent;
+    }
+    .scroll-area::-webkit-scrollbar {
+      width: 5px;
+    }
+    .scroll-area::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .scroll-area::-webkit-scrollbar-thumb {
+      background-color: #cbd5e1;
+      border-radius: 9999px;
+    }
+
+    /* Animasi transisi soal & pembahasan */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-card {
+      animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .font-heading {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Styling KaTeX agar menyatu rapi dengan teks */
+    .katex {
+      font-size: 1.04em;
+    }
+    .katex-display {
+      margin: 0.45em 0 !important;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    /* Tombol opsi pilihan ganda */
+    .option-btn {
+      transition: all 0.18s ease;
+    }
+    .option-btn:active {
+      transform: scale(0.985);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Kontainer Bingkai 9:16 -->
+  <main id="appFrame" class="phone-frame">
+
+    <!-- Header Sekolah & Judul -->
+    <header class="bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-900 text-white px-4 pt-3.5 pb-3 shadow-md shrink-0 z-10">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <!-- Lambang / Ikon Sekolah SVG -->
+          <div class="w-9 h-9 rounded-xl bg-amber-400/20 border border-amber-300/40 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <p class="text-[10px] uppercase tracking-wider text-amber-300 font-bold truncate">SMP Negeri 14 Baubau • TP 2026/2027</p>
+            <h1 class="font-heading text-sm font-extrabold leading-tight truncate">Matematika Kelas VIII (Ganjil)</h1>
+          </div>
+        </div>
+
+        <!-- Tombol Skor & Daftar Nomor -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            onclick="openScoreModal()"
+            title="Lihat Rekap Skor"
+            class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 transition text-xs font-bold flex items-center gap-1 border border-white/15"
+          >
+            <span class="text-amber-300">★</span>
+            <span id="headerScoreBadge">0/25</span>
+          </button>
+          <button
+            onclick="openGridModal()"
+            title="Daftar Nomor Soal"
+            class="p-2 rounded-xl bg-amber-400 text-slate-900 hover:bg-amber-300 active:scale-95 transition font-bold shadow-sm"
+            aria-label="Daftar Nomor Soal"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bar Progress & Status Nomor -->
+      <div class="mt-2.5 flex items-center justify-between text-[11px] text-blue-100">
+        <span id="sectionBadge" class="font-semibold bg-blue-950/60 px-2.5 py-0.5 rounded-full border border-blue-400/20">
+          Bagian A • Pilihan Ganda
+        </span>
+        <span id="counterBadge" class="font-bold text-white">Soal 1 / 30</span>
+      </div>
+      <div class="w-full h-1.5 bg-blue-950/70 rounded-full overflow-hidden mt-1.5">
+        <div id="progressBar" class="h-full bg-gradient-to-r from-amber-300 to-emerald-400 rounded-full transition-all duration-300" style="width: 3.33%"></div>
+      </div>
+    </header>
+
+    <!-- Area Konten Soal (1 Soal Per Halaman, Bisa Di-scroll jika pembahasan panjang) -->
+    <section id="questionScrollArea" class="scroll-area flex-1 overflow-y-auto px-4 py-3.5 space-y-3.5">
+      <div id="questionContainer" class="animate-card space-y-3.5 pb-3">
+        <!-- Konten soal dirender oleh JavaScript -->
+      </div>
+    </section>
+
+    <!-- Footer Navigasi Sebelumnya & Selanjutnya -->
+    <footer class="bg-white border-t border-slate-200 px-4 py-2.5 shrink-0 flex items-center justify-between gap-2.5 shadow-[0_-4px_15px_rgba(15,23,42,0.04)] z-10">
+      <button
+        id="prevBtn"
+        onclick="navigateQuestion(-1)"
+        class="flex-1 py-2.5 px-3 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:bg-slate-100 active:scale-95 disabled:opacity-40 disabled:pointer-events-none text-slate-700 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+        <span>Sebelumnya</span>
+      </button>
+
+      <button
+        onclick="openGridModal()"
+        class="px-3.5 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs border border-slate-200 active:scale-95 transition"
+        title="Pilih Nomor"
+      >
+        <span id="footerNumberPill">PG #1</span>
+      </button>
+
+      <button
+        id="nextBtn"
+        onclick="navigateQuestion(1)"
+        class="flex-1 py-2.5 px-3 rounded-2xl bg-blue-700 hover:bg-blue-800 active:scale-95 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-sm shadow-blue-700/25 transition"
+      >
+        <span id="nextBtnText">Selanjutnya</span>
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </footer>
+
+    <!-- MODAL 1: Pemilih Nomor Soal (Daftar Cepat 1–25 PG & 1–5 Uraian) -->
+    <div id="gridModal" class="hidden absolute inset-0 bg-slate-900/60 backdrop-blur-xs z-30 flex items-end sm:items-center justify-center p-3">
+      <div class="bg-white w-full max-h-[85%] rounded-3xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden animate-card">
+        <div class="px-4 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+          <div>
+            <h2 class="font-heading font-extrabold text-slate-800 text-sm">Navigasi Cepat Soal</h2>
+            <p class="text-[11px] text-slate-500">Pilih nomor untuk langsung melompat ke soal</p>
+          </div>
+          <button onclick="closeGridModal()" class="w-8 h-8 rounded-full bg-slate-200/80 hover:bg-slate-300 flex items-center justify-center text-slate-700 font-bold">✕</button>
+        </div>
+
+        <div class="scroll-area p-4 overflow-y-auto space-y-4">
+          <!-- Legenda Warna -->
+          <div class="flex flex-wrap gap-2 text-[10px] font-semibold text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-200/80">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block"></span> Aktif</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> Benar</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> Salah</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> Uraian Dicek</span>
+          </div>
+
+          <!-- Grid Pilihan Ganda 1-25 -->
+          <div>
+            <h3 class="text-xs font-extrabold text-blue-900 uppercase tracking-wider mb-2">A. Pilihan Ganda (1 – 25)</h3>
+            <div id="pgGridContainer" class="grid grid-cols-5 gap-2"></div>
+          </div>
+
+          <!-- Grid Tes Uraian 1-5 -->
+          <div>
+            <h3 class="text-xs font-extrabold text-indigo-900 uppercase tracking-wider mb-2">B. Tes Uraian (1 – 5)</h3>
+            <div id="uraianGridContainer" class="grid grid-cols-5 gap-2"></div>
+          </div>
+        </div>
+
+        <div class="p-3 bg-slate-50 border-t border-slate-200 flex justify-between items-center gap-2">
+          <button onclick="closeGridModal(); openScoreModal();" class="text-xs font-bold text-blue-700 hover:underline px-2 py-1">
+            Lihat Rekap Nilai →
+          </button>
+          <button onclick="closeGridModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold">Tutup</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL 2: Rekap Skor & Reset Latihan -->
+    <div id="scoreModal" class="hidden absolute inset-0 bg-slate-900/60 backdrop-blur-xs z-30 flex items-center justify-center p-4">
+      <div class="bg-white w-full rounded-3xl shadow-2xl border border-slate-200 overflow-hidden animate-card">
+        <div class="bg-gradient-to-br from-blue-900 to-indigo-900 text-white p-5 text-center relative">
+          <button onclick="closeScoreModal()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white text-sm font-bold">✕</button>
+          <p class="text-[11px] uppercase tracking-widest text-amber-300 font-bold">Hasil Latihan Mandiri</p>
+          <h2 class="font-heading text-lg font-extrabold mt-0.5">Rekapitulasi Skor Siswa</h2>
+          <div class="mt-4 inline-flex flex-col items-center justify-center w-24 h-24 rounded-full bg-white/10 border-4 border-amber-300 shadow-inner">
+            <span id="modalScoreValue" class="font-heading text-2xl font-extrabold text-white">0</span>
+            <span class="text-[10px] text-blue-200 font-semibold">Nilai PG (0–100)</span>
+          </div>
+        </div>
+
+        <div class="p-4 space-y-3">
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="bg-slate-50 p-2.5 rounded-2xl border border-slate-200">
+              <p class="text-[10px] text-slate-500 font-semibold">Terjawab</p>
+              <p id="statAnswered" class="text-base font-extrabold text-slate-800">0/25</p>
+            </div>
+            <div class="bg-emerald-50 p-2.5 rounded-2xl border border-emerald-200">
+              <p class="text-[10px] text-emerald-700 font-semibold">Benar</p>
+              <p id="statCorrect" class="text-base font-extrabold text-emerald-700">0</p>
+            </div>
+            <div class="bg-rose-50 p-2.5 rounded-2xl border border-rose-200">
+              <p class="text-[10px] text-rose-700 font-semibold">Salah</p>
+              <p id="statWrong" class="text-base font-extrabold text-rose-700">0</p>
+            </div>
+          </div>
+
+          <div class="bg-indigo-50/70 p-3 rounded-2xl border border-indigo-100 flex items-center justify-between text-xs">
+            <span class="font-semibold text-indigo-950">Tes Uraian Dipelajari:</span>
+            <span id="statUraian" class="font-extrabold text-indigo-700">0 / 5 Soal</span>
+          </div>
+
+          <!-- Konfirmasi Reset Inline (tanpa window.confirm) -->
+          <div id="resetConfirmBox" class="hidden bg-rose-50 border border-rose-200 p-3 rounded-2xl text-center space-y-2">
+            <p class="text-xs font-bold text-rose-800">Hapus semua jawaban dan ulangi dari awal?</p>
+            <div class="flex gap-2 justify-center">
+              <button onclick="cancelReset()" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-700">Batal</button>
+              <button onclick="executeReset()" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold">Ya, Reset Semua</button>
+            </div>
+          </div>
+
+          <div class="flex gap-2 pt-1">
+            <button id="triggerResetBtn" onclick="askReset()" class="flex-1 py-2.5 rounded-xl border border-rose-200 bg-rose-50/60 hover:bg-rose-100 text-rose-700 font-bold text-xs transition">
+              Reset Latihan
+            </button>
+            <button onclick="closeScoreModal()" class="flex-1 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-xs transition">
+              Lanjut Belajar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    /**
+     * Generator Diagram SVG Presisi Tinggi untuk Soal Bergambar
+     */
+    const SVG_DIAGRAMS = {
+      // Soal PG No. 3: Pola Bilangan Segitiga (Pola ke-1 s.d. ke-4)
+      pg3: () => {
+        const patterns = [1, 2, 3, 4];
+        const r = 7.5;
+        const dx = 18;
+        const dy = 16;
+        const startX = [35, 105, 190, 290];
+        const baseY = 74;
+
+        let circlesSvg = '';
+        patterns.forEach((n, idx) => {
+          const cxCenter = startX[idx];
+          for (let row = 0; row < n; row++) {
+            const countInRow = n - row;
+            const y = baseY - row * dy;
+            const rowWidth = (countInRow - 1) * dx;
+            for (let col = 0; col < countInRow; col++) {
+              const x = cxCenter - rowWidth / 2 + col * dx;
+              circlesSvg += `<circle cx="${x}" cy="${y}" r="${r}" fill="#1e3a8a" />`;
+            }
+          }
+          circlesSvg += `<text x="${cxCenter}" y="98" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">Pola ke-${n}</text>`;
+        });
+
+        return `
+          <div class="bg-white border border-slate-200 rounded-2xl p-2.5 flex justify-center">
+            <svg viewBox="0 0 345 108" class="w-full h-auto max-h-32" aria-label="Pola lingkaran segitiga">
+              ${circlesSvg}
+            </svg>
+          </div>
+        `;
+      },
+
+      // Soal PG No. 4: Pola Tangga Persegi (Pola 1, 2, 3)
+      pg4_question: () => {
+        const box = 18;
+        const drawStair = (cols, offsetX, label) => {
+          let rects = '';
+          for (let c = 0; c < cols; c++) {
+            const heightBoxes = cols - c;
+            for (let r = 0; r < heightBoxes; r++) {
+              const x = offsetX + c * box;
+              const y = 66 - (r + 1) * box;
+              rects += `<rect x="${x}" y="${y}" width="${box}" height="${box}" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2" />`;
+            }
+          }
+          const center = offsetX + (cols * box) / 2;
+          rects += `<text x="${center}" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">${label}</text>`;
+          return rects;
+        };
+
+        return `
+          <div class="bg-white border border-slate-200 rounded-2xl p-2.5 flex justify-center">
+            <svg viewBox="0 0 250 92" class="w-full h-auto max-h-28" aria-label="Pola tangga persegi">
+              ${drawStair(1, 22, 'Pola 1')}
+              ${drawStair(2, 76, 'Pola 2')}
+              ${drawStair(3, 150, 'Pola 3')}
+            </svg>
+          </div>
+        `;
+      },
+
+      // Opsi Bergambar untuk Soal PG No. 4 (A, B, C, D)
+      pg4_option: (heights) => {
+        const box = 13;
+        const maxH = Math.max(...heights);
+        const w = heights.length * box + 8;
+        const h = maxH * box + 8;
+        let rects = '';
+        heights.forEach((colH, c) => {
+          for (let r = 0; r < colH; r++) {
+            const x = 4 + c * box;
+            const y = h - 4 - (r + 1) * box;
+            rects += `<rect x="${x}" y="${y}" width="${box}" height="${box}" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.6" />`;
+          }
+        });
+        return `<svg viewBox="0 0 ${w} ${h}" class="h-14 w-auto inline-block">${rects}</svg>`;
+      },
+
+      // Soal PG No. 14: Segitiga Siku-siku dengan sisi q, m, p
+      pg14: () => `
+        <div class="bg-white border border-slate-200 rounded-2xl p-3 flex justify-center">
+          <svg viewBox="0 0 210 155" class="w-44 h-auto" aria-label="Segitiga siku-siku sisi q, m, p">
+            <polygon points="55,20 55,125 160,125" fill="#e0f2fe" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round" />
+            <polyline points="55,109 71,109 71,125" fill="none" stroke="#0f172a" stroke-width="2" />
+            <text x="38" y="78" font-size="16" font-style="italic" font-weight="700" fill="#0f172a">q</text>
+            <text x="103" y="145" font-size="16" font-style="italic" font-weight="700" fill="#0f172a">m</text>
+            <text x="118" y="68" font-size="16" font-style="italic" font-weight="700" fill="#0f172a">p</text>
+          </svg>
+        </div>
+      `,
+
+      // Soal PG No. 15: Segitiga Siku-siku ABC (siku-siku di B, AB = 6 cm, BC = 8 cm, AC = ?)
+      pg15: () => `
+        <div class="bg-white border border-slate-200 rounded-2xl p-3 flex justify-center">
+          <svg viewBox="0 0 240 155" class="w-52 h-auto" aria-label="Segitiga siku-siku ABC">
+            <polygon points="65,30 185,30 65,125" fill="#fef3c7" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round" />
+            <polyline points="65,46 81,46 81,30" fill="none" stroke="#0f172a" stroke-width="2" />
+            <text x="48" y="28" font-size="15" font-weight="800" fill="#0f172a">B</text>
+            <text x="192" y="32" font-size="15" font-weight="800" fill="#0f172a">C</text>
+            <text x="48" y="138" font-size="15" font-weight="800" fill="#0f172a">A</text>
+            <text x="125" y="20" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">8 cm</text>
+            <text x="34" y="82" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">6 cm</text>
+            <text x="142" y="92" font-size="18" font-weight="800" fill="#dc2626">?</text>
+          </svg>
+        </div>
+      `,
+
+      // Soal PG No. 18: Segitiga Siku-siku PQR (siku-siku di Q, sudut P = 45 derajat, PR = 12 akar 2 cm)
+      pg18: () => `
+        <div class="bg-white border border-slate-200 rounded-2xl p-3 flex justify-center">
+          <svg viewBox="0 0 230 165" class="w-48 h-auto" aria-label="Segitiga siku-siku PQR">
+            <polygon points="45,135 175,135 175,28" fill="#dcfce7" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round" />
+            <polyline points="159,135 159,119 175,119" fill="none" stroke="#0f172a" stroke-width="2" />
+            <path d="M 73,135 A 28,28 0 0,0 66,117" fill="none" stroke="#0f172a" stroke-width="2" />
+            <text x="80" y="127" font-size="13" font-weight="700" fill="#0f172a">45°</text>
+            <text x="28" y="146" font-size="15" font-weight="800" fill="#0f172a">P</text>
+            <text x="182" y="146" font-size="15" font-weight="800" fill="#0f172a">Q</text>
+            <text x="182" y="26" font-size="15" font-weight="800" fill="#0f172a">R</text>
+            <text x="88" y="72" transform="rotate(-39 88,72)" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">12√2 cm</text>
+          </svg>
+        </div>
+      `,
+
+      // Soal Uraian No. 4: Lintasan Kapal (Pelabuhan -> Timur 6 km -> Utara ? km, Jarak akhir 10 km)
+      ur4: () => `
+        <div class="bg-white border border-slate-200 rounded-2xl p-3 flex justify-center">
+          <svg viewBox="0 0 240 190" class="w-48 h-auto" aria-label="Lintasan kapal dari pelabuhan">
+            <rect x="25" y="12" width="190" height="152" rx="10" fill="#e0f2fe" />
+            <!-- Arah Mata Angin Utara -->
+            <line x1="45" y1="52" x2="45" y2="28" stroke="#0f172a" stroke-width="2" />
+            <polygon points="45,22 40,31 50,31" fill="#0f172a" />
+            <text x="45" y="20" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">U</text>
+
+            <!-- Sisi miring putus-putus 10 km -->
+            <line x1="55" y1="145" x2="175" y2="35" stroke="#0f172a" stroke-width="2" stroke-dasharray="5,4" />
+            <text x="103" y="84" transform="rotate(-43 103,84)" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">10 km</text>
+
+            <!-- Vektor Timur 6 km -->
+            <line x1="55" y1="145" x2="168" y2="145" stroke="#1e3a8a" stroke-width="3" />
+            <polygon points="175,145 165,140 165,150" fill="#1e3a8a" />
+
+            <!-- Vektor Utara ? km -->
+            <line x1="175" y1="145" x2="175" y2="43" stroke="#1e3a8a" stroke-width="3" />
+            <polygon points="175,35 170,45 180,45" fill="#1e3a8a" />
+
+            <!-- Tanda Siku-siku -->
+            <polyline points="161,145 161,131 175,131" fill="none" stroke="#0f172a" stroke-width="1.8" />
+
+            <!-- Titik Pelabuhan & Kapal -->
+            <circle cx="55" cy="145" r="4.5" fill="#dc2626" />
+            <text x="55" y="160" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Pelabuhan</text>
+
+            <circle cx="175" cy="35" r="4.5" fill="#dc2626" />
+            <text x="175" y="26" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Kapal</text>
+
+            <!-- Label jarak -->
+            <text x="115" y="178" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">6 km</text>
+            <text x="192" y="95" font-size="16" font-weight="800" fill="#dc2626">?</text>
+          </svg>
+        </div>
+      `
+    };
+
+    /**
+     * Bank Soal Lengkap (25 Pilihan Ganda + 5 Uraian)
+     */
+    const QUESTIONS = [
+      // ==================== BAGIAN A: PILIHAN GANDA ====================
+      {
+        id: 'pg-1',
+        type: 'pg',
+        number: 1,
+        question: 'Dua suku berikutnya dari barisan bilangan $2, 7, 12, 17, \\dots$ adalah $\\dots$',
+        options: [
+          { key: 'A', text: '$21, 25$' },
+          { key: 'B', text: '$22, 27$' },
+          { key: 'C', text: '$22, 26$' },
+          { key: 'D', text: '$21, 26$' }
+        ],
+        answer: 'B',
+        explanation: 'Barisan bilangan tersebut memiliki selisih (beda) tetap yaitu $+5$.<br>• $U_5 = 17 + 5 = 22$<br>• $U_6 = 22 + 5 = 27$<br>Jadi, dua suku berikutnya adalah <strong>$22, 27$</strong>.'
+      },
+      {
+        id: 'pg-2',
+        type: 'pg',
+        number: 2,
+        question: 'Tiga suku berikutnya dari barisan $4, 9, 6, 11, 8, \\dots$ adalah $\\dots$',
+        options: [
+          { key: 'A', text: '$13, 10, 15$' },
+          { key: 'B', text: '$13, 11, 15$' },
+          { key: 'C', text: '$12, 10, 14$' },
+          { key: 'D', text: '$13, 10, 16$' }
+        ],
+        answer: 'A',
+        explanation: 'Aturan barisan adalah <strong>ditambah $5$</strong>, kemudian <strong>dikurangi $3$</strong> secara bergantian:<br>$4 \\xrightarrow{+5} 9 \\xrightarrow{-3} 6 \\xrightarrow{+5} 11 \\xrightarrow{-3} 8$<br>Tiga suku berikutnya:<br>• $8 + 5 = 13$<br>• $13 - 3 = 10$<br>• $10 + 5 = 15$'
+      },
+      {
+        id: 'pg-3',
+        type: 'pg',
+        number: 3,
+        question: 'Perhatikan gambar pola berikut.<br>Banyaknya lingkaran pada pola ke-$10$ adalah $\\dots$',
+        diagram: () => SVG_DIAGRAMS.pg3(),
+        options: [
+          { key: 'A', text: '$45$ buah' },
+          { key: 'B', text: '$50$ buah' },
+          { key: 'C', text: '$55$ buah' },
+          { key: 'D', text: '$66$ buah' }
+        ],
+        answer: 'C',
+        explanation: 'Banyak lingkaran membentuk barisan bilangan segitiga: $1, 3, 6, 10, \\dots$<br>Rumus pola ke-$n$: $U_n = \\dfrac{n(n + 1)}{2}$<br>Untuk $n = 10$:<br>$$U_{10} = \\frac{10 \\times (10 + 1)}{2} = \\frac{10 \\times 11}{2} = 55\\text{ buah}$$'
+      },
+      {
+        id: 'pg-4',
+        type: 'pg',
+        number: 4,
+        question: 'Perhatikan pola berikut.<br>Gambar yang tepat untuk melanjutkan pola di atas adalah $\\dots$',
+        diagram: () => SVG_DIAGRAMS.pg4_question(),
+        options: [
+          { key: 'A', html: SVG_DIAGRAMS.pg4_option([5, 4, 3, 2, 1]), labelDesc: 'Tangga 5 tingkat' },
+          { key: 'B', html: SVG_DIAGRAMS.pg4_option([4, 3, 2]), labelDesc: 'Tangga 3 kolom' },
+          { key: 'C', html: SVG_DIAGRAMS.pg4_option([3, 3, 2, 1]), labelDesc: 'Tangga 4 kolom (puncak 3)' },
+          { key: 'D', html: SVG_DIAGRAMS.pg4_option([4, 3, 2, 1]), labelDesc: 'Tangga 4 tingkat (4, 3, 2, 1)' }
+        ],
+        answer: 'D',
+        explanation: 'Pola ke-$n$ berbentuk tangga persegi dengan $n$ kolom menurun dari tinggi $n$ hingga $1$:<br>• Pola 1: $(1)$<br>• Pola 2: $(2, 1)$<br>• Pola 3: $(3, 2, 1)$<br>Maka pola berikutnya (Pola ke-$4$) memiliki susunan kolom <strong>$(4, 3, 2, 1)$</strong> persegi.'
+      },
+      {
+        id: 'pg-5',
+        type: 'pg',
+        number: 5,
+        question: 'Diketahui rumus suku ke-$n$ suatu barisan adalah $U_n = 4n - 3$. Lima suku pertama $(U_1, U_2, U_3, U_4, U_5)$ dari barisan tersebut adalah $\\dots$',
+        options: [
+          { key: 'A', text: '$1, 5, 9, 13, 17$' },
+          { key: 'B', text: '$1, 4, 7, 10, 13$' },
+          { key: 'C', text: '$4, 8, 12, 16, 20$' },
+          { key: 'D', text: '$1, 6, 11, 16, 21$' }
+        ],
+        answer: 'A',
+        explanation: 'Substitusikan nilai $n = 1, 2, 3, 4, 5$ ke rumus $U_n = 4n - 3$:<br>• $U_1 = 4(1) - 3 = 1$<br>• $U_2 = 4(2) - 3 = 5$<br>• $U_3 = 4(3) - 3 = 9$<br>• $U_4 = 4(4) - 3 = 13$<br>• $U_5 = 4(5) - 3 = 17$'
+      },
+      {
+        id: 'pg-6',
+        type: 'pg',
+        number: 6,
+        question: 'Diketahui barisan bilangan aritmetika: $5, 8, 11, 14, 17, \\dots$. Suku ke-$40$ $(U_{40})$ dari barisan tersebut adalah $\\dots$',
+        options: [
+          { key: 'A', text: '$120$' },
+          { key: 'B', text: '$121$' },
+          { key: 'C', text: '$122$' },
+          { key: 'D', text: '$125$' }
+        ],
+        answer: 'C',
+        explanation: 'Diketahui suku pertama $a = 5$ dan beda $b = 8 - 5 = 3$.<br>Rumus suku ke-$n$: $U_n = a + (n - 1)b$<br>$$U_{40} = 5 + (40 - 1) \\times 3 = 5 + 39 \\times 3 = 5 + 117 = 122$$'
+      },
+      {
+        id: 'pg-7',
+        type: 'pg',
+        number: 7,
+        question: 'Hasil dari $6^3 \\times 6^{-3} + 7^2$ adalah $\\dots$',
+        options: [
+          { key: 'A', text: '$49$' },
+          { key: 'B', text: '$50$' },
+          { key: 'C', text: '$65$' },
+          { key: 'D', text: '$266$' }
+        ],
+        answer: 'B',
+        explanation: 'Gunakan sifat eksponen $a^m \\times a^n = a^{m+n}$ dan $a^0 = 1$:<br>$$6^3 \\times 6^{-3} + 7^2 = 6^{3 + (-3)} + 49 = 6^0 + 49 = 1 + 49 = 50$$'
+      },
+      {
+        id: 'pg-8',
+        type: 'pg',
+        number: 8,
+        question: 'Nilai $x$ dari $2^x = 256$ adalah $\\dots$',
+        options: [
+          { key: 'A', text: '$5$' },
+          { key: 'B', text: '$6$' },
+          { key: 'C', text: '$7$' },
+          { key: 'D', text: '$8$' }
+        ],
+        answer: 'D',
+        explanation: 'Ubah $256$ menjadi bilangan berpangkat dengan basis $2$:<br>$2^1=2, \\; 2^2=4, \\; 2^3=8, \\; 2^4=16, \\; 2^5=32, \\; 2^6=64, \\; 2^7=128, \\; 2^8=256$.<br>Karena $2^x = 2^8$, maka <strong>$x = 8$</strong>.'
+      },
+      {
+        id: 'pg-9',
+        type: 'pg',
+        number: 9,
+        question: 'Hasil dari $2\\sqrt{5} \\times 7\\sqrt{10}$ adalah $\\dots$',
+        options: [
+          { key: 'A', text: '$14\\sqrt{10}$' },
+          { key: 'B', text: '$70\\sqrt{2}$' },
+          { key: 'C', text: '$35\\sqrt{2}$' },
+          { key: 'D', text: '$350\\sqrt{2}$' }
+        ],
+        answer: 'B',
+        explanation: 'Kalikan bilangan di luar akar dengan di luar akar, dan di dalam akar dengan di dalam akar:<br>$$2\\sqrt{5} \\times 7\\sqrt{10} = (2 \\times 7)\\sqrt{5 \\times 10} = 14\\sqrt{50}$$<br>Sederhanakan $\\sqrt{50} = \\sqrt{25 \\times 2} = 5\\sqrt{2}$:<br>$$14 \\times 5\\sqrt{2} = 70\\sqrt{2}$$'
+      },
+      {
+        id: 'pg-10',
+        type: 'pg',
+        number: 10,
+        question: 'Hasil dari $8\\sqrt{5} + 3\\sqrt{3} - 2\\sqrt{5} + 4\\sqrt{3}$ adalah $\\dots$',
+        options: [
+          { key: 'A', text: '$6\\sqrt{5} + 7\\sqrt{3}$' },
+          { key: 'B', text: '$6\\sqrt{5} + \\sqrt{3}$' },
+          { key: 'C', text: '$10\\sqrt{5} + 7\\sqrt{3}$' },
+          { key: 'D', text: '$10\\sqrt{5} + \\sqrt{3}$' }
+        ],
+        answer: 'A',
+        explanation: 'Kelompokkan dan jumlahkan bentuk akar yang sejenis:<br>$$(8 - 2)\\sqrt{5} + (3 + 4)\\sqrt{3} = 6\\sqrt{5} + 7\\sqrt{3}$$'
+      },
+      {
+        id: 'pg-11',
+        type: 'pg',
+        number: 11,
+        question: 'Hasil dari $4\\sqrt{2} + 3\\sqrt{18}$ adalah $\\dots$',
+        options: [
+          { key: 'A', text: '$7\\sqrt{20}$' },
+          { key: 'B', text: '$31\\sqrt{2}$' },
+          { key: 'C', text: '$13\\sqrt{2}$' },
+          { key: 'D', text: '$7\\sqrt{2}$' }
+        ],
+        answer: 'C',
+        explanation: 'Sederhanakan terlebih dahulu $3\\sqrt{18}$:<br>$$3\\sqrt{18} = 3\\sqrt{9 \\times 2} = 3 \\times 3\\sqrt{2} = 9\\sqrt{2}$$<br>Sehingga:<br>$$4\\sqrt{2} + 9\\sqrt{2} = (4 + 9)\\sqrt{2} = 13\\sqrt{2}$$'
+      },
+      {
+        id: 'pg-12',
+        type: 'pg',
+        number: 12,
+        question: 'Bentuk sederhana dari $\\dfrac{15}{\\sqrt{5}}$ adalah $\\dots$',
+        options: [
+          { key: 'A', text: '$15\\sqrt{5}$' },
+          { key: 'B', text: '$5\\sqrt{5}$' },
+          { key: 'C', text: '$3\\sqrt{5}$' },
+          { key: 'D', text: '$\\sqrt{5}$' }
+        ],
+        answer: 'C',
+        explanation: 'Rasionalkan penyebut dengan mengalikan pembilang dan penyebut dengan $\\sqrt{5}$:<br>$$\\frac{15}{\\sqrt{5}} \\times \\frac{\\sqrt{5}}{\\sqrt{5}} = \\frac{15\\sqrt{5}}{5} = 3\\sqrt{5}$$'
+      },
+      {
+        id: 'pg-13',
+        type: 'pg',
+        number: 13,
+        question: 'Keuntungan sebuah perusahaan pada tahun 2026 sebesar $\\text{Rp}7.500.000.000,00$. Keuntungan tersebut jika ditulis dalam notasi ilmiah (bentuk baku) adalah $\\dots$',
+        options: [
+          { key: 'A', text: '$\\text{Rp}7,5 \\times 10^7$' },
+          { key: 'B', text: '$\\text{Rp}7,5 \\times 10^9$' },
+          { key: 'C', text: '$\\text{Rp}7,5 \\times 10^8$' },
+          { key: 'D', text: '$\\text{Rp}7,5 \\times 10^{10}$' }
+        ],
+        answer: 'B',
+        explanation: 'Bentuk baku ditulis sebagai $a \\times 10^n$ dengan $1 \\le a < 10$.<br>Pada bilangan $7.500.000.000$, tanda koma digeser $9$ tempat ke kiri sehingga diperoleh $a = 7,5$ dan $n = 9$:<br>$$7.500.000.000 = 7,5 \\times 10^9$$'
+      },
+      {
+        id: 'pg-14',
+        type: 'pg',
+        number: 14,
+        question: 'Perhatikan gambar di samping ini!<br>Pernyataan yang benar adalah $\\dots$',
+        diagram: () => SVG_DIAGRAMS.pg14(),
+        options: [
+          { key: 'A', text: '$q^2 = p^2 + m^2$' },
+          { key: 'B', text: '$p^2 = q^2 - m^2$' },
+          { key: 'C', text: '$m^2 = p^2 + q^2$' },
+          { key: 'D', text: '$p^2 = q^2 + m^2$' }
+        ],
+        answer: 'D',
+        explanation: 'Berdasarkan Teorema Pythagoras, kuadrat sisi miring (hipotenusa, yaitu sisi di depan sudut siku-siku) sama dengan jumlah kuadrat dua sisi siku-sikunya.<br>Sisi miringnya adalah $p$, sehingga berlaku: <strong>$p^2 = q^2 + m^2$</strong>.'
+      },
+      {
+        id: 'pg-15',
+        type: 'pg',
+        number: 15,
+        question: 'Perhatikan gambar segitiga siku-siku $ABC$ berikut. Jika panjang $AB = 6\\text{ cm}$ dan $BC = 8\\text{ cm}$, maka panjang sisi $AC$ adalah $\\dots$',
+        diagram: () => SVG_DIAGRAMS.pg15(),
+        options: [
+          { key: 'A', text: '$10\\text{ cm}$' },
+          { key: 'B', text: '$14\\text{ cm}$' },
+          { key: 'C', text: '$12\\text{ cm}$' },
+          { key: 'D', text: '$27\\text{ cm}$' }
+        ],
+        answer: 'A',
+        explanation: 'Segitiga $ABC$ siku-siku di $B$, sehingga $AC$ adalah sisi miring:<br>$$AC^2 = AB^2 + BC^2 = 6^2 + 8^2 = 36 + 64 = 100$$<br>$$AC = \\sqrt{100} = 10\\text{ cm}$$'
+      },
+      {
+        id: 'pg-16',
+        type: 'pg',
+        number: 16,
+        question: 'Jenis segitiga dengan panjang sisi $9\\text{ cm}$, $10\\text{ cm}$, dan $12\\text{ cm}$ adalah $\\dots$',
+        options: [
+          { key: 'A', text: 'Segitiga tumpul' },
+          { key: 'B', text: 'Segitiga siku-siku' },
+          { key: 'C', text: 'Segitiga lancip' },
+          { key: 'D', text: 'Segitiga sama kaki' }
+        ],
+        answer: 'C',
+        explanation: 'Misalkan sisi terpanjang $c = 12$, sedangkan $a = 9$ dan $b = 10$.<br>• $c^2 = 12^2 = 144$<br>• $a^2 + b^2 = 9^2 + 10^2 = 81 + 100 = 181$<br>Karena $c^2 < a^2 + b^2$ ($144 < 181$), maka jenis segitiganya adalah <strong>segitiga lancip</strong>.'
+      },
+      {
+        id: 'pg-17',
+        type: 'pg',
+        number: 17,
+        question: 'Diketahui panjang sisi-sisi segitiga sebagai berikut:<br>(i) $6\\text{ cm}, 8\\text{ cm}, 10\\text{ cm}$<br>(ii) $12\\text{ cm}, 35\\text{ cm}, 37\\text{ cm}$<br>(iii) $10\\text{ cm}, 24\\text{ cm}, 27\\text{ cm}$<br>(iv) $20\\text{ cm}, 21\\text{ cm}, 29\\text{ cm}$<br>Yang merupakan tripel Pythagoras sesuai data di atas adalah $\\dots$',
+        options: [
+          { key: 'A', text: '(i), (ii) dan (iii)' },
+          { key: 'B', text: '(i), (iii) dan (iv)' },
+          { key: 'C', text: '(ii), (iii) dan (iv)' },
+          { key: 'D', text: '(i), (ii) dan (iv)' }
+        ],
+        answer: 'D',
+        explanation: 'Syarat tripel Pythagoras: $a^2 + b^2 = c^2$:<br>• (i) $6^2 + 8^2 = 36 + 64 = 100 = 10^2$ (✓ Benar)<br>• (ii) $12^2 + 35^2 = 144 + 1225 = 1369 = 37^2$ (✓ Benar)<br>• (iii) $10^2 + 24^2 = 100 + 576 = 676 \\neq 27^2 = 729$ (✗ Salah)<br>• (iv) $20^2 + 21^2 = 400 + 441 = 841 = 29^2$ (✓ Benar)<br>Jadi jawabannya adalah <strong>(i), (ii) dan (iv)</strong>.'
+      },
+      {
+        id: 'pg-18',
+        type: 'pg',
+        number: 18,
+        question: 'Perhatikan gambar berikut. Diketahui segitiga siku-siku $\\triangle PQR$ dengan siku-siku di titik $Q$, panjang $PR = 12\\sqrt{2}\\text{ cm}$, dan besar $\\angle P = 45^\\circ$. Panjang $PQ$ adalah $\\dots\\text{ cm}$.',
+        diagram: () => SVG_DIAGRAMS.pg18(),
+        options: [
+          { key: 'A', text: '$6\\sqrt{2}$' },
+          { key: 'B', text: '$12$' },
+          { key: 'C', text: '$24$' },
+          { key: 'D', text: '$12\\sqrt{2}$' }
+        ],
+        answer: 'B',
+        explanation: 'Segitiga siku-siku dengan sudut $45^\\circ$ merupakan segitiga siku-siku sama kaki dengan perbandingan sisi $PQ : QR : PR = 1 : 1 : \\sqrt{2}$.<br>$$\\frac{PQ}{PR} = \\frac{1}{\\sqrt{2}} \\implies PQ = \\frac{12\\sqrt{2}}{\\sqrt{2}} = 12\\text{ cm}$$'
+      },
+      {
+        id: 'pg-19',
+        type: 'pg',
+        number: 19,
+        question: 'Persamaan berikut yang merupakan persamaan linear satu variabel adalah $\\dots$',
+        options: [
+          { key: 'A', text: '$2x + y = 7$' },
+          { key: 'B', text: '$x^2 - 3 = 6$' },
+          { key: 'C', text: '$5x - 4 \\le 11$' },
+          { key: 'D', text: '$4x + 9 = 33$' }
+        ],
+        answer: 'D',
+        explanation: 'Persamaan Linear Satu Variabel (PLSV) memiliki <strong>satu variabel</strong> berpangkat $1$ dan dihubungkan dengan tanda sama dengan ($=$):<br>• A memiliki 2 variabel ($x$ dan $y$).<br>• B berderajat/pangkat $2$ ($x^2$).<br>• C menggunakan tanda pertidaksamaan ($\\le$).<br>• D ($4x + 9 = 33$) memenuhi semua syarat PLSV.'
+      },
+      {
+        id: 'pg-20',
+        type: 'pg',
+        number: 20,
+        question: 'Perhatikan pernyataan-pernyataan berikut.<br>(1) Hari Kemerdekaan Indonesia diperingati setiap tanggal 17 Agustus.<br>(2) $-8$ lebih kecil dari $-2$.<br>(3) $1$ kilogram sama dengan $100$ gram.<br>(4) Kota Baubau terletak di Provinsi Sulawesi Tenggara.<br>Nilai kebenaran dari pernyataan (1), (2), (3), dan (4) secara berurutan adalah $\\dots$',
+        options: [
+          { key: 'A', text: 'Benar, salah, benar, salah' },
+          { key: 'B', text: 'Benar, salah, salah, benar' },
+          { key: 'C', text: 'Salah, benar, salah, benar' },
+          { key: 'D', text: 'Benar, benar, salah, benar' }
+        ],
+        answer: 'D',
+        explanation: 'Evaluasi tiap pernyataan:<br>(1) 17 Agustus adalah Hari Kemerdekaan RI → <strong>Benar</strong>.<br>(2) Pada garis bilangan, $-8$ berada di sebelah kiri $-2$, maka $-8 < -2$ → <strong>Benar</strong>.<br>(3) $1\\text{ kg} = 1.000\\text{ gram}$, bukan $100\\text{ gram}$ → <strong>Salah</strong>.<br>(4) Kota Baubau terletak di Provinsi Sulawesi Tenggara → <strong>Benar</strong>.<br>Urutannya: <strong>Benar, benar, salah, benar</strong>.'
+      },
+      {
+        id: 'pg-21',
+        type: 'pg',
+        number: 21,
+        question: 'Perhatikan kalimat terbuka berikut.<br>(i) $x + 5 = 15$<br>(ii) $3x = 24$<br>(iii) $25 - x = 10$<br>(iv) $2x - 4 = 16$<br>Jika $x$ diganti dengan $10$, kalimat terbuka di atas akan menjadi kalimat tertutup. Kalimat tertutup yang bernilai benar adalah $\\dots$',
+        options: [
+          { key: 'A', text: '(i) dan (ii)' },
+          { key: 'B', text: '(i) dan (iv)' },
+          { key: 'C', text: '(ii) dan (iii)' },
+          { key: 'D', text: '(iii) dan (iv)' }
+        ],
+        answer: 'B',
+        explanation: 'Substitusikan $x = 10$ pada setiap kalimat terbuka:<br>• (i) $10 + 5 = 15$ (<strong>Benar</strong>)<br>• (ii) $3(10) = 30 \\neq 24$ (Salah)<br>• (iii) $25 - 10 = 15 \\neq 10$ (Salah)<br>• (iv) $2(10) - 4 = 20 - 4 = 16$ (<strong>Benar</strong>)<br>Jadi yang bernilai benar adalah <strong>(i) dan (iv)</strong>.'
+      },
+      {
+        id: 'pg-22',
+        type: 'pg',
+        number: 22,
+        question: 'Penyelesaian dari $4x - 5 = 27$ adalah $\\dots$',
+        options: [
+          { key: 'A', text: '$x = 6$' },
+          { key: 'B', text: '$x = 7$' },
+          { key: 'C', text: '$x = 8$' },
+          { key: 'D', text: '$x = 9$' }
+        ],
+        answer: 'C',
+        explanation: 'Tambahkan kedua ruas dengan $5$, lalu bagi dengan $4$:<br>$$4x - 5 = 27$$<br>$$4x = 27 + 5$$<br>$$4x = 32 \\implies x = \\frac{32}{4} = 8$$'
+      },
+      {
+        id: 'pg-23',
+        type: 'pg',
+        number: 23,
+        question: 'Himpunan penyelesaian dari $10x - 2 = 5x + 8$ adalah $\\dots$',
+        options: [
+          { key: 'A', text: '$\\{2\\}$' },
+          { key: 'B', text: '$\\{3\\}$' },
+          { key: 'C', text: '$\\{4\\}$' },
+          { key: 'D', text: '$\\{5\\}$' }
+        ],
+        answer: 'A',
+        explanation: 'Kumpulkan suku bervariabel di ruas kiri dan konstanta di ruas kanan:<br>$$10x - 2 = 5x + 8$$<br>$$10x - 5x = 8 + 2$$<br>$$5x = 10 \\implies x = 2$$<br>Jadi himpunan penyelesaiannya adalah <strong>$\\{2\\}$</strong>.'
+      },
+      {
+        id: 'pg-24',
+        type: 'pg',
+        number: 24,
+        question: 'Syarat untuk menaiki sebuah lift adalah massa muatan $(m)$ tidak lebih dari $100\\text{ kg}$. Pernyataan tersebut dapat dituliskan ke dalam bentuk pertidaksamaan $\\dots$',
+        options: [
+          { key: 'A', text: '$m < 100$' },
+          { key: 'B', text: '$m \\le 100$' },
+          { key: 'C', text: '$m > 100$' },
+          { key: 'D', text: '$m \\ge 100$' }
+        ],
+        answer: 'B',
+        explanation: 'Kata <em>“tidak lebih dari $100\\text{ kg}$”</em> bermakna maksimum $100\\text{ kg}$ ($100\\text{ kg}$ masih diperbolehkan), sehingga notasinya adalah <strong>$m \\le 100$</strong>.'
+      },
+      {
+        id: 'pg-25',
+        type: 'pg',
+        number: 25,
+        question: 'Himpunan penyelesaian dari $4x - 3 < 17$ dengan $x$ bilangan bulat adalah $\\dots$',
+        options: [
+          { key: 'A', text: '$\\{\\dots, 2, 3, 4\\}$' },
+          { key: 'B', text: '$\\{\\dots, 3, 4, 5\\}$' },
+          { key: 'C', text: '$\\{5, 6, 7, 8, \\dots\\}$' },
+          { key: 'D', text: '$\\{6, 7, 8, 9, \\dots\\}$' }
+        ],
+        answer: 'A',
+        explanation: 'Selesaikan pertidaksamaan linear satu variabel:<br>$$4x - 3 < 17$$<br>$$4x < 17 + 3$$<br>$$4x < 20 \\implies x < 5$$<br>Himpunan bilangan bulat yang kurang dari $5$ adalah <strong>$\\{\\dots, 2, 3, 4\\}$</strong>.'
+      },
+
+      // ==================== BAGIAN B: TES URAIAN ====================
+      {
+        id: 'ur-1',
+        type: 'uraian',
+        number: 1,
+        question: 'Sekelompok siswa menyusun kursi di sebuah aula dengan formasi sebagai berikut:<br>• $4$ kursi berada di baris pertama<br>• $7$ kursi berada di baris kedua<br>• $10$ kursi berada di baris ketiga<br>dan seterusnya bertambah $3$ kursi setiap barisnya. Jika susunan kursi itu terdiri atas $14$ baris, tentukan jumlah kursi keseluruhan pada susunan tersebut!',
+        shortAnswer: '$329\\text{ kursi}$',
+        explanation: 'Diketahui barisan aritmetika dengan suku pertama $a = 4$, beda $b = 3$, dan banyak baris $n = 14$.<br><br><strong>Langkah 1: Hitung banyak kursi baris ke-$14$ ($U_{14}$)</strong><br>$$U_{14} = a + (14 - 1)b = 4 + 13 \\times 3 = 4 + 39 = 43$$<br><strong>Langkah 2: Hitung jumlah seluruh kursi ($S_{14}$)</strong><br>$$S_{14} = \\frac{14}{2}(a + U_{14}) = 7 \\times (4 + 43) = 7 \\times 47 = 329$$<br>Jadi, jumlah seluruh kursi pada susunan tersebut adalah <strong>$329\\text{ kursi}$</strong>.'
+      },
+      {
+        id: 'ur-2',
+        type: 'uraian',
+        number: 2,
+        question: 'Sederhanakanlah bentuk pangkat berikut:<br>$$\\frac{3^{10} \\times 3^8}{(3^5)^2}$$',
+        shortAnswer: '$3^8$ atau $6.561$',
+        explanation: 'Gunakan sifat-sifat bilangan berpangkat ($a^m \\times a^n = a^{m+n}$, $(a^m)^n = a^{m \\times n}$, dan $\\dfrac{a^m}{a^n} = a^{m-n}$):<br>$$\\frac{3^{10} \\times 3^8}{(3^5)^2} = \\frac{3^{10 + 8}}{3^{5 \\times 2}} = \\frac{3^{18}}{3^{10}} = 3^{18 - 10} = 3^8 = 6.561$$<br>Jadi, bentuk sederhananya adalah <strong>$3^8$ atau $6.561$</strong>.'
+      },
+      {
+        id: 'ur-3',
+        type: 'uraian',
+        number: 3,
+        question: 'Nyatakan hasil operasi berikut ke dalam bentuk baku:<br>$$2 \\times 10^{20} \\times 9 \\times 10^{-5}$$',
+        shortAnswer: '$1,8 \\times 10^{16}$',
+        explanation: 'Kalikan koefisien dengan koefisien, dan pangkat $10$ dengan pangkat $10$:<br>$$2 \\times 10^{20} \\times 9 \\times 10^{-5} = (2 \\times 9) \\times 10^{20 + (-5)} = 18 \\times 10^{15}$$<br>Ubah $18$ menjadi $1,8 \\times 10^1$ agar memenuhi syarat bentuk baku ($1 \\le a < 10$):<br>$$18 \\times 10^{15} = 1,8 \\times 10^1 \\times 10^{15} = 1,8 \\times 10^{16}$$'
+      },
+      {
+        id: 'ur-4',
+        type: 'uraian',
+        number: 4,
+        question: 'Sebuah kapal berlayar dari pelabuhan ke arah timur sejauh $6\\text{ km}$, kemudian berbelok ke arah utara. Pada posisi akhir, jarak kapal dari pelabuhan adalah $10\\text{ km}$. Tentukanlah jarak yang ditempuh kapal ke arah utara!',
+        diagram: () => SVG_DIAGRAMS.ur4(),
+        shortAnswer: '$8\\text{ km}$',
+        explanation: 'Arah timur dan arah utara saling tegak lurus ($90^\\circ$), sehingga lintasan kapal membentuk segitiga siku-siku dengan sisi alas $6\\text{ km}$, tinggi $x\\text{ km}$, dan sisi miring $10\\text{ km}$.<br><br>Dengan Teorema Pythagoras:<br>$$x^2 = 10^2 - 6^2$$<br>$$x^2 = 100 - 36 = 64$$<br>$$x = \\sqrt{64} = 8\\text{ km}$$<br>Jadi, jarak yang ditempuh kapal ke arah utara adalah <strong>$8\\text{ km}$</strong>.'
+      },
+      {
+        id: 'ur-5',
+        type: 'uraian',
+        number: 5,
+        question: 'Tentukan himpunan penyelesaian untuk persamaan berikut:<br>$$3(6x - 4) = 8x + 18$$',
+        shortAnswer: '$\\{3\\}$',
+        explanation: 'Jabarkan tanda kurung menggunakan sifat distributif terlebih dahulu:<br>$$3(6x - 4) = 8x + 18$$<br>$$18x - 12 = 8x + 18$$<br>Kumpulkan suku sejenis di masing-masing ruas:<br>$$18x - 8x = 18 + 12$$<br>$$10x = 30$$<br>$$x = \\frac{30}{10} = 3$$<br>Jadi, himpunan penyelesaiannya adalah <strong>$\\{3\\}$</strong>.'
+      }
+    ];
+
+    /**
+     * State Aplikasi & Penyimpanan Lokal (LocalStorage agar progress tetap tersimpan di perangkat siswa)
+     */
+    const STORAGE_KEY = 'smpn14_baubau_mtk8_2026_v1';
+    let state = {
+      currentIndex: 0,
+      userAnswers: {},     // { 'pg-1': 'B', ... }
+      showExplanation: {}, // { 'pg-1': true, ... }
+      userNotes: {}        // { 'ur-1': '329 kursi', ... }
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state = { ...state, ...parsed };
+        }
+      } catch (e) {
+        console.warn('Gagal memuat penyimpanan lokal:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Gagal menyimpan ke penyimpanan lokal:', e);
+      }
+    }
+
+    /**
+     * Render Matematika menggunakan KaTeX
+     */
+    function renderMath(targetEl) {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(targetEl, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    /**
+     * Hitung Statistik & Skor
+     */
+    function calculateStats() {
+      let pgAnswered = 0;
+      let pgCorrect = 0;
+      let pgWrong = 0;
+      let uraianChecked = 0;
+
+      QUESTIONS.forEach((q) => {
+        if (q.type === 'pg') {
+          const chosen = state.userAnswers[q.id];
+          if (chosen) {
+            pgAnswered++;
+            if (chosen === q.answer) pgCorrect++;
+            else pgWrong++;
+          }
+        } else if (q.type === 'uraian') {
+          if (state.showExplanation[q.id]) {
+            uraianChecked++;
+          }
+        }
+      });
+
+      const score100 = Math.round((pgCorrect / 25) * 100);
+      return { pgAnswered, pgCorrect, pgWrong, uraianChecked, score100 };
+    }
+
+    function updateHeaderAndStats() {
+      const q = QUESTIONS[state.currentIndex];
+      const stats = calculateStats();
+
+      // Badge Skor di Header
+      document.getElementById('headerScoreBadge').textContent = `${stats.pgCorrect}/25`;
+
+      // Badge Bagian & Nomor
+      const sectionBadge = document.getElementById('sectionBadge');
+      if (q.type === 'pg') {
+        sectionBadge.textContent = 'Bagian A • Pilihan Ganda';
+        sectionBadge.className = 'font-semibold bg-blue-950/60 text-blue-100 px-2.5 py-0.5 rounded-full border border-blue-400/25';
+        document.getElementById('footerNumberPill').textContent = `PG #${q.number}`;
+      } else {
+        sectionBadge.textContent = 'Bagian B • Tes Uraian';
+        sectionBadge.className = 'font-semibold bg-amber-400/20 text-amber-200 px-2.5 py-0.5 rounded-full border border-amber-300/30';
+        document.getElementById('footerNumberPill').textContent = `Uraian #${q.number}`;
+      }
+
+      document.getElementById('counterBadge').textContent = `Soal ${state.currentIndex + 1} / ${QUESTIONS.length}`;
+
+      // Progress Bar
+      const pct = ((state.currentIndex + 1) / QUESTIONS.length) * 100;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+
+      // Tombol Prev / Next
+      document.getElementById('prevBtn').disabled = state.currentIndex === 0;
+      const nextBtn = document.getElementById('nextBtn');
+      const nextBtnText = document.getElementById('nextBtnText');
+      if (state.currentIndex === QUESTIONS.length - 1) {
+        nextBtnText.textContent = 'Selesai';
+        nextBtn.className = 'flex-1 py-2.5 px-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-sm shadow-emerald-600/25 transition';
+      } else {
+        nextBtnText.textContent = 'Selanjutnya';
+        nextBtn.className = 'flex-1 py-2.5 px-3 rounded-2xl bg-blue-700 hover:bg-blue-800 active:scale-95 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-sm shadow-blue-700/25 transition';
+      }
+    }
+
+    /**
+     * Render Halaman Soal Aktif (1 Soal Per Halaman)
+     */
+    function renderCurrentQuestion() {
+      const q = QUESTIONS[state.currentIndex];
+      const container = document.getElementById('questionContainer');
+      const scrollArea = document.getElementById('questionScrollArea');
+
+      const chosenOption = state.userAnswers[q.id] || null;
+      const isRevealed = Boolean(state.showExplanation[q.id]);
+
+      // Kartu Pertanyaan Utama
+      let html = `
+        <div class="bg-white rounded-3xl p-4 shadow-xs border border-slate-200/90 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-extrabold ${
+              q.type === 'pg'
+                ? 'bg-blue-100 text-blue-900'
+                : 'bg-indigo-100 text-indigo-900'
+            }">
+              <span>${q.type === 'pg' ? 'Pilihan Ganda' : 'Tes Uraian'}</span>
+              <span class="px-1.5 py-0.5 rounded-md bg-white text-slate-900 shadow-2xs">No. ${q.number}</span>
+            </span>
+
+            ${
+              q.type === 'pg' && chosenOption
+                ? chosenOption === q.answer
+                  ? '<span class="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">✓ Jawaban Benar</span>'
+                  : '<span class="text-[11px] font-extrabold text-rose-700 bg-rose-50 border border-rose-200 px-2.5 py-0.5 rounded-full">✕ Kurang Tepat</span>'
+                : ''
+            }
+          </div>
+
+          <!-- Teks Soal -->
+          <div class="text-slate-800 text-[14.5px] leading-relaxed font-medium">
+            ${q.question}
+          </div>
+
+          <!-- Diagram SVG jika ada -->
+          ${q.diagram ? q.diagram() : ''}
+        </div>
+      `;
+
+      // Bagian Interaktif: Opsi A, B, C, D untuk PG atau Kolom Catatan Jawaban untuk Uraian
+      if (q.type === 'pg') {
+        const isGridOptions = q.id === 'pg-4'; // Opsi bergambar ditampilkan 2x2 agar lega
+        html += `<div class="${isGridOptions ? 'grid grid-cols-2 gap-2.5' : 'space-y-2.5'}">`;
+
+        q.options.forEach((opt) => {
+          const isSelected = chosenOption === opt.key;
+          const isCorrectKey = opt.key === q.answer;
+          const showKeyHighlight = isRevealed || Boolean(chosenOption);
+
+          let btnClasses = 'bg-white border-slate-200 hover:border-blue-400 hover:bg-blue-50/40 text-slate-800';
+          let badgeClasses = 'bg-slate-100 text-slate-700 border-slate-200';
+          let statusIcon = '';
+
+          if (showKeyHighlight) {
+            if (isCorrectKey) {
+              btnClasses = 'bg-emerald-50/90 border-emerald-500 text-emerald-950 ring-2 ring-emerald-500/20';
+              badgeClasses = 'bg-emerald-600 text-white border-emerald-600';
+              statusIcon = '<span class="text-emerald-600 font-extrabold text-sm shrink-0">✓</span>';
+            } else if (isSelected && !isCorrectKey) {
+              btnClasses = 'bg-rose-50/90 border-rose-500 text-rose-950 ring-2 ring-rose-500/20';
+              badgeClasses = 'bg-rose-600 text-white border-rose-600';
+              statusIcon = '<span class="text-rose-600 font-extrabold text-sm shrink-0">✕</span>';
+            } else {
+              btnClasses = 'bg-white/80 border-slate-200 text-slate-500';
+            }
+          }
+
+          if (opt.html) {
+            // Opsi Bergambar (Soal No. 4)
+            html += `
+              <button
+                onclick="selectOption('${opt.key}')"
+                class="option-btn w-full p-2.5 rounded-2xl border-2 text-left flex flex-col items-center justify-between gap-1.5 shadow-2xs ${btnClasses}"
+              >
+                <div class="w-full flex items-center justify-between">
+                  <span class="w-6 h-6 rounded-lg border text-xs font-extrabold flex items-center justify-center ${badgeClasses}">${opt.key}</span>
+                  ${statusIcon}
+                </div>
+                <div class="py-0.5 flex items-center justify-center">${opt.html}</div>
+              </button>
+            `;
+          } else {
+            // Opsi Teks / Matematika
+            html += `
+              <button
+                onclick="selectOption('${opt.key}')"
+                class="option-btn w-full p-3 rounded-2xl border-2 text-left flex items-center justify-between gap-2.5 shadow-2xs ${btnClasses}"
+              >
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-7 h-7 rounded-xl border text-xs font-extrabold flex items-center justify-center shrink-0 ${badgeClasses}">
+                    ${opt.key}
+                  </span>
+                  <span class="text-[14px] font-semibold leading-snug break-words">${opt.text}</span>
+                </div>
+                ${statusIcon}
+              </button>
+            `;
+          }
+        });
+
+        html += `</div>`;
+      } else {
+        // Input Latihan Mandiri untuk Soal Uraian
+        const savedNote = state.userNotes[q.id] || '';
+        html += `
+          <div class="bg-white rounded-2xl p-3.5 border border-slate-200 space-y-2 shadow-2xs">
+            <label for="uraianInput" class="block text-xs font-bold text-slate-700">
+              Coretan / Jawaban Kamu (Opsional):
+            </label>
+            <textarea
+              id="uraianInput"
+              rows="2"
+              oninput="saveUraianNote(this.value)"
+              placeholder="Tuliskan hasil hitunganmu di sini sebelum mencocokkan kunci..."
+              class="w-full rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 p-2.5 text-xs sm:text-sm text-slate-800 outline-none transition"
+            >${savedNote}</textarea>
+          </div>
+        `;
+      }
+
+      // Tombol Utama: Lihat Jawaban & Pembahasan
+      html += `
+        <div class="pt-0.5">
+          <button
+            onclick="toggleExplanation()"
+            class="w-full py-3 px-4 rounded-2xl font-heading font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition shadow-sm active:scale-[0.99] ${
+              isRevealed
+                ? 'bg-slate-800 hover:bg-slate-900 text-white'
+                : 'bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 border border-amber-500/40'
+            }"
+          >
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              ${
+                isRevealed
+                  ? '<path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />'
+                  : '<path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />'
+              }
+            </svg>
+            <span>${isRevealed ? 'Sembunyikan Jawaban & Pembahasan' : 'Lihat Jawaban & Pembahasan'}</span>
+          </button>
+        </div>
+      `;
+
+      // Panel Kunci Jawaban & Langkah Pembahasan
+      if (isRevealed) {
+        const keyBadgeText = q.type === 'pg'
+          ? `Kunci Jawaban: ${q.answer}`
+          : `Jawaban Akhir: ${q.shortAnswer}`;
+
+        html += `
+          <div id="explanationBox" class="animate-card bg-gradient-to-b from-emerald-50 to-teal-50/70 border-2 border-emerald-500/40 rounded-3xl p-4 space-y-2.5 shadow-xs">
+            <div class="flex items-center justify-between gap-2 border-b border-emerald-200 pb-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-900 bg-emerald-200/80 px-3 py-1 rounded-xl">
+                <span>💡</span>
+                <span>${keyBadgeText}</span>
+              </span>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Pembahasan</span>
+            </div>
+
+            <div class="text-[13.5px] text-slate-800 leading-relaxed space-y-1">
+              ${q.explanation}
+            </div>
+          </div>
+        `;
+      }
+
+      // Trigger re-animation
+      container.classList.remove('animate-card');
+      void container.offsetWidth;
+      container.classList.add('animate-card');
+
+      container.innerHTML = html;
+      renderMath(container);
+      updateHeaderAndStats();
+
+      // Scroll ke bawah sedikit jika pembahasan baru dibuka, atau ke atas saat pindah soal
+      if (!isRevealed) {
+        scrollArea.scrollTop = 0;
+      }
+    }
+
+    /**
+     * Interaksi Pengguna
+     */
+    function selectOption(optionKey) {
+      const q = QUESTIONS[state.currentIndex];
+      state.userAnswers[q.id] = optionKey;
+      // Otomatis tampilkan pembahasan setelah siswa memilih opsi agar langsung belajar
+      state.showExplanation[q.id] = true;
+      saveState();
+      renderCurrentQuestion();
+    }
+
+    function saveUraianNote(text) {
+      const q = QUESTIONS[state.currentIndex];
+      state.userNotes[q.id] = text;
+      saveState();
+    }
+
+    function toggleExplanation() {
+      const q = QUESTIONS[state.currentIndex];
+      state.showExplanation[q.id] = !state.showExplanation[q.id];
+      saveState();
+      renderCurrentQuestion();
+
+      if (state.showExplanation[q.id]) {
+        const scrollArea = document.getElementById('questionScrollArea');
+        setTimeout(() => {
+          scrollArea.scrollTo({ top: scrollArea.scrollHeight, behavior: 'smooth' });
+        }, 60);
+      }
+    }
+
+    function navigateQuestion(delta) {
+      const nextIdx = state.currentIndex + delta;
+      if (nextIdx >= 0 && nextIdx < QUESTIONS.length) {
+        state.currentIndex = nextIdx;
+        saveState();
+        renderCurrentQuestion();
+      } else if (nextIdx >= QUESTIONS.length) {
+        openScoreModal();
+      }
+    }
+
+    function jumpToQuestion(index) {
+      state.currentIndex = index;
+      saveState();
+      closeGridModal();
+      renderCurrentQuestion();
+    }
+
+    /**
+     * Modal Daftar Nomor Cepat
+     */
+    function openGridModal() {
+      const pgContainer = document.getElementById('pgGridContainer');
+      const urContainer = document.getElementById('uraianGridContainer');
+      pgContainer.innerHTML = '';
+      urContainer.innerHTML = '';
+
+      QUESTIONS.forEach((q, idx) => {
+        const isCurrent = idx === state.currentIndex;
+        let btnStyle = 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200';
+
+        if (q.type === 'pg') {
+          const ans = state.userAnswers[q.id];
+          if (ans) {
+            btnStyle = ans === q.answer
+              ? 'bg-emerald-500 text-white border-emerald-600'
+              : 'bg-rose-500 text-white border-rose-600';
+          }
+        } else {
+          if (state.showExplanation[q.id]) {
+            btnStyle = 'bg-amber-400 text-slate-950 border-amber-500';
+          }
+        }
+
+        if (isCurrent) {
+          btnStyle += ' ring-2 ring-blue-600 ring-offset-1 font-black';
+        }
+
+        const btn = document.createElement('button');
+        btn.className = `py-2 rounded-xl border text-xs font-bold transition active:scale-95 ${btnStyle}`;
+        btn.textContent = q.number;
+        btn.onclick = () => jumpToQuestion(idx);
+
+        if (q.type === 'pg') pgContainer.appendChild(btn);
+        else urContainer.appendChild(btn);
+      });
+
+      document.getElementById('gridModal').classList.remove('hidden');
+    }
+
+    function closeGridModal() {
+      document.getElementById('gridModal').classList.add('hidden');
+    }
+
+    /**
+     * Modal Rekap Skor & Reset
+     */
+    function openScoreModal() {
+      const stats = calculateStats();
+      document.getElementById('modalScoreValue').textContent = stats.score100;
+      document.getElementById('statAnswered').textContent = `${stats.pgAnswered}/25`;
+      document.getElementById('statCorrect').textContent = stats.pgCorrect;
+      document.getElementById('statWrong').textContent = stats.pgWrong;
+      document.getElementById('statUraian').textContent = `${stats.uraianChecked} / 5 Soal`;
+
+      cancelReset();
+      document.getElementById('scoreModal').classList.remove('hidden');
+    }
+
+    function closeScoreModal() {
+      document.getElementById('scoreModal').classList.add('hidden');
+    }
+
+    function askReset() {
+      document.getElementById('resetConfirmBox').classList.remove('hidden');
+      document.getElementById('triggerResetBtn').classList.add('hidden');
+    }
+
+    function cancelReset() {
+      document.getElementById('resetConfirmBox').classList.add('hidden');
+      document.getElementById('triggerResetBtn').classList.remove('hidden');
+    }
+
+    function executeReset() {
+      state = {
+        currentIndex: 0,
+        userAnswers: {},
+        showExplanation: {},
+        userNotes: {}
+      };
+      saveState();
+      closeScoreModal();
+      renderCurrentQuestion();
+    }
+
+    // Navigasi Keyboard (Panah Kiri/Kanan) untuk kenyamanan di laptop/komputer
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return;
+      if (e.key === 'ArrowRight') navigateQuestion(1);
+      if (e.key === 'ArrowLeft') navigateQuestion(-1);
+    });
+
+    // Inisialisasi saat halaman siap
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderCurrentQuestion();
+      // Pastikan KaTeX merender ulang setelah skrip defer selesai dimuat
+      window.addEventListener('load', () => {
+        renderMath(document.getElementById('questionContainer'));
+      });
+    });
+  </script>
+</body>
+</html>
